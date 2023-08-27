@@ -2,6 +2,18 @@ GMinimap automatically handles blips for players. You can fine tune how thats do
 
 ## Examples
 
+On a server with [ULX Buildmode](https://steamcommunity.com/sharedfiles/filedetails/?id=1308900979), don't let PvP players see others on the minimap.
+
+```lua
+timer.Create( "Example.HidePlayerBlips", 1, 0, function()
+    -- periodically check in ULX Buildmode's NWBool value
+    local isInBuild = LocalPlayer():GetNWBool( "_Kyle_Buildmode" )
+
+    -- only let the local player see others while in build mode
+    GMinimap:SetCanSeePlayerBlips( isInBuild )
+end )
+```
+
 ## GMinimap:SetCanSeePlayerBlips
 
 ```lua
