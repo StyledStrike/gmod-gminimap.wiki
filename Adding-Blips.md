@@ -3,12 +3,33 @@ Blips are small icons visible in the minimap. They can be placed in certain posi
 ## Examples
 
 ```lua
+-- create a blip at the center of the world,
+-- with one of the built-in icons
+local blip, id = GMinimap:AddBlip( {
+    position = Vector( 0, 0, 0 ),
+    icon = "gminimap/blips/jet.png",
+    scale = 1.5
+} )
 
+-- after 5 seconds..
+timer.Simple( 5, function()
+    -- put the blip near the local player's position
+    blip.position = LocalPlayer():GetPos() + Vector( 1000, 0, 0 )
+
+    -- change the icon to a online URL image file
+    blip.icon = "https://cdn3.emoji.gg/emojis/2319-astonished-cat.png"
+
+    -- make it always point up
+    blip.lockIconAng = true
+end )
+
+-- remove the blip after 10 seconds
+timer.Simple( 10, function()
+    GMinimap:RemoveBlipById( id )
+end )
 ```
 
-## Functions
-
-#### GMinimap:AddBlip
+## GMinimap:AddBlip
 
 ```lua
 blip, id = GMinimap:AddBlip(params: table)
@@ -31,7 +52,7 @@ of the blip. You can modify the returned `blip` with these same parameters at an
 | indicateAng   | boolean   | Show a heading arrow                                  |
 | lockIconAng   | boolean   | `angle` will only affect `indicateAng`, icon does not rotate |
 
-#### GMinimap:FindBlipByID
+## GMinimap:FindBlipByID
 
 ```lua
 blip = GMinimap:FindBlipByID(id: string)
@@ -39,7 +60,7 @@ blip = GMinimap:FindBlipByID(id: string)
 
 Find a blip created previously by it's ID.
 
-#### GMinimap:RemoveBlipById
+## GMinimap:RemoveBlipById
 
 ```lua
 GMinimap:RemoveBlipById(id: string)
@@ -47,7 +68,7 @@ GMinimap:RemoveBlipById(id: string)
 
 Remove a blip created previously by it's `id`. You can obtain the `id` either from the second value returned from `GMinimap:AddBlip` or in the blip itself, `blip.id`.
 
-#### GMinimap:RemoveBlipByParent
+## GMinimap:RemoveBlipByParent
 
 ```lua
 GMinimap:RemoveBlipByParent(ent: Entity)
