@@ -38,6 +38,8 @@ blip, id = GMinimap:AddBlip(params: table)
 The params table is a key-value dictionary that should contain the initial properties
 of the blip. You can modify the returned `blip` with these same parameters at any point.
 
+**Note:** Calling `AddBlip` when another blip with same `id` already exists will update the existing blip instead of creating a new one.
+
 | Key           | Type      | Description                                           |
 |---------------|-----------|-------------------------------------------------------|
 | id            | string    | A ID that can be used to remove the blip later        |
