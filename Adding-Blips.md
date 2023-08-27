@@ -8,9 +8,11 @@ Blips are small icons visible in the minimap. They can be placed in certain posi
 
 ## Functions
 
-#### `blip, id = GMinimap:AddBlip(params: table)`
+#### GMinimap:AddBlip
 
-Add your own blip to the radar.
+```lua
+blip, id = GMinimap:AddBlip(params: table)
+```
 
 The params table is a key-value dictionary that should contain the initial properties
 of the blip. You can modify the returned `blip` with these same parameters at any point.
@@ -29,14 +31,26 @@ of the blip. You can modify the returned `blip` with these same parameters at an
 | indicateAng   | boolean   | Show a heading arrow                                  |
 | lockIconAng   | boolean   | `angle` will only affect `indicateAng`, icon does not rotate |
 
-#### `blip = GMinimap:FindBlipByID(id: string)`
+#### GMinimap:FindBlipByID
+
+```lua
+blip = GMinimap:FindBlipByID(id: string)
+```
 
 Find a blip created previously by it's ID.
 
-#### `GMinimap:RemoveBlipById(id: string)`
+#### GMinimap:RemoveBlipById
+
+```lua
+GMinimap:RemoveBlipById(id: string)
+```
 
 Remove a blip created previously by it's `id`. You can obtain the `id` either from the second value returned from `GMinimap:AddBlip` or in the blip itself, `blip.id`.
 
-#### `GMinimap:RemoveBlipByParent(ent: Entity)`
+#### GMinimap:RemoveBlipByParent
+
+```lua
+GMinimap:RemoveBlipByParent(ent: Entity)
+```
 
 Remove all blips created previously that have `ent` as their `parent`.
