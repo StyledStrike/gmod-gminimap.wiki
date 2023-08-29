@@ -1,8 +1,16 @@
-GMinimap automatically handles blips for players. You can fine tune how thats done with the following functions.
+GMinimap automatically handles blips for players. You can fine tune the blips (or if they should be visible at all) with the following functions.
 
-## Examples
+## ![client](https://github.com/StyledStrike/gmod-gminimap/assets/14253048/53e9f007-2e54-4a98-b6ea-b6e1a78b4a31) GMinimap:SetCanSeePlayerBlips
 
-On a server with [ULX Buildmode](https://steamcommunity.com/sharedfiles/filedetails/?id=1308900979), don't let PvP players see others on the minimap.
+```lua
+GMinimap:SetCanSeePlayerBlips(canSee: boolean)
+```
+
+Use this to set if the local player can see other players on the minimap.
+
+#### Example
+
+On a server with [ULX Buildmode](https://steamcommunity.com/sharedfiles/filedetails/?id=1308900979), don't let PvP players see other players.
 
 ```lua
 timer.Create( "Example.HidePlayerBlips", 1, 0, function()
@@ -14,15 +22,7 @@ timer.Create( "Example.HidePlayerBlips", 1, 0, function()
 end )
 ```
 
-## GMinimap:SetCanSeePlayerBlips
-
-```lua
-GMinimap:SetCanSeePlayerBlips(canSee: boolean)
-```
-
-Use this to show/hide the built-in player blips for the local player only
-
-## Player:SetBlipIcon
+## ![client](https://github.com/StyledStrike/gmod-gminimap/assets/14253048/53e9f007-2e54-4a98-b6ea-b6e1a78b4a31) Player:SetBlipIcon
 
 ```lua
 Player:SetBlipIcon(icon?: string)
@@ -30,9 +30,9 @@ Player:SetBlipIcon(icon?: string)
 
 Set the icon path for a player's blip. Can be either a URL or a image file on the materials folder. Use `nil` to restore the default icon.
 
-**Note:** Player dead or in a vehicle icons overrides this.
+**Note:** "Dead" and "in a vehicle" icons overrides this.
 
-## Player:SetBlipScale
+## ![client](https://github.com/StyledStrike/gmod-gminimap/assets/14253048/53e9f007-2e54-4a98-b6ea-b6e1a78b4a31) Player:SetBlipScale
 
 ```lua
 Player:SetBlipScale(scale?: number)
@@ -40,7 +40,9 @@ Player:SetBlipScale(scale?: number)
 
 Set the icon scale for a player's blip. Use `nil` to restore to default.
 
-## Player:SetBlipColor
+**Note:** "Dead" and "in a vehicle" icons overrides this.
+
+## ![client](https://github.com/StyledStrike/gmod-gminimap/assets/14253048/53e9f007-2e54-4a98-b6ea-b6e1a78b4a31) Player:SetBlipColor
 
 ```lua
 Player:SetBlipColor(color?: Color)
@@ -48,4 +50,4 @@ Player:SetBlipColor(color?: Color)
 
 Set the icon color for a player's blip. Use `nil` to restore to default.
 
-**Note:** It's always black when the player is dead.
+**Note:** "Dead" and "in a vehicle" icons overrides this.
