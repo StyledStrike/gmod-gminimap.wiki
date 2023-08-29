@@ -1,6 +1,33 @@
 Blips are small icons visible in the minimap. They can be placed in certain positions, or follow entities.
 
-## Examples
+## ![client](https://github.com/StyledStrike/gmod-gminimap/assets/14253048/53e9f007-2e54-4a98-b6ea-b6e1a78b4a31) GMinimap:AddBlip
+
+```lua
+blip, id = GMinimap:AddBlip(params: table)
+```
+
+The `params` table is a key-value dictionary that should contain the initial properties
+of the blip. You can modify the returned `blip` with these same parameters at any point.
+
+#### Available parameters
+
+| Key           | Type      | Description                                           |
+|---------------|-----------|-------------------------------------------------------|
+| id            | string    | A ID that can be used to remove the blip later        |
+| parent        | Entity    | A parent entity the blip will follow, if valid        |
+| icon          | string    | Icon file path, either as a URL or a file on disk     |
+| position      | Vector    | World position (doesnt apply if `parent` was set)     |
+| angle         | Angle     | World rotation (doesnt apply if `parent` was set)     |
+| scale         | number    | Blip icon scale                                       |
+| alpha         | number    | Blip icon opacity                                     |
+| color         | Color     | Blip icon color                                       |                     
+| indicateAlt   | boolean   | Show a altitude indicator when not in the same level  |
+| indicateAng   | boolean   | Show a heading arrow                                  |
+| lockIconAng   | boolean   | `angle` will only affect `indicateAng`, icon does not rotate |
+
+**Note:** Calling `AddBlip` when another blip with same `id` already exists will update the existing blip instead of creating a new one. Also, if `parent` becomes invalid, the blip will be removed automatically.
+
+#### Example
 
 ```lua
 -- create a blip at the center of the world,
@@ -22,39 +49,9 @@ timer.Simple( 5, function()
     -- make it always point up
     blip.lockIconAng = true
 end )
-
--- remove the blip after 10 seconds
-timer.Simple( 10, function()
-    GMinimap:RemoveBlipById( id )
-end )
 ```
 
-## GMinimap:AddBlip
-
-```lua
-blip, id = GMinimap:AddBlip(params: table)
-```
-
-The params table is a key-value dictionary that should contain the initial properties
-of the blip. You can modify the returned `blip` with these same parameters at any point.
-
-**Note:** Calling `AddBlip` when another blip with same `id` already exists will update the existing blip instead of creating a new one.
-
-| Key           | Type      | Description                                           |
-|---------------|-----------|-------------------------------------------------------|
-| id            | string    | A ID that can be used to remove the blip later        |
-| parent        | Entity    | A parent entity the blip will follow, if valid        |
-| icon          | string    | Icon file path, either as a URL or a file on disk     |
-| position      | Vector    | World position (doesnt apply if `parent` was set)     |
-| angle         | Angle     | World rotation (doesnt apply if `parent` was set)     |
-| scale         | number    | Blip icon scale                                       |
-| alpha         | number    | Blip icon opacity                                     |
-| color         | Color     | Blip icon color                                       |                     
-| indicateAlt   | boolean   | Show a altitude indicator when not in the same level  |
-| indicateAng   | boolean   | Show a heading arrow                                  |
-| lockIconAng   | boolean   | `angle` will only affect `indicateAng`, icon does not rotate |
-
-## GMinimap:FindBlipByID
+## ![client](https://github.com/StyledStrike/gmod-gminimap/assets/14253048/53e9f007-2e54-4a98-b6ea-b6e1a78b4a31) GMinimap:FindBlipByID
 
 ```lua
 blip = GMinimap:FindBlipByID(id: string)
@@ -62,7 +59,7 @@ blip = GMinimap:FindBlipByID(id: string)
 
 Find a blip created previously by it's ID.
 
-## GMinimap:RemoveBlipById
+## ![client](https://github.com/StyledStrike/gmod-gminimap/assets/14253048/53e9f007-2e54-4a98-b6ea-b6e1a78b4a31) GMinimap:RemoveBlipById
 
 ```lua
 GMinimap:RemoveBlipById(id: string)
@@ -70,7 +67,32 @@ GMinimap:RemoveBlipById(id: string)
 
 Remove a blip created previously by it's `id`. You can obtain the `id` either from the second value returned from `GMinimap:AddBlip` or in the blip itself, `blip.id`.
 
-## GMinimap:RemoveBlipByParent
+#### Example
+
+```lua
+-- constantly create and remove a blip at the center
+-- of the map, so it appears as if it's flashing
+local created = false
+
+timer.Create( "FlahsingBlipExample", 0.5, 0, function()
+    if created then
+        GMinimap:RemoveBlipById( "my_flashing_blip" )
+        created = false
+    else
+        GMinimap:AddBlip( {
+            id = "my_flashing_blip",
+            icon = "gminimap/blips/star.png",
+            position = Vector( 0, 0, 0 ),
+            scale = 1.5,
+            lockIconAng = true
+        } )
+
+        created = true
+    end
+end )
+```
+
+## ![client](https://github.com/StyledStrike/gmod-gminimap/assets/14253048/53e9f007-2e54-4a98-b6ea-b6e1a78b4a31) GMinimap:RemoveBlipByParent
 
 ```lua
 GMinimap:RemoveBlipByParent(ent: Entity)
