@@ -32,6 +32,21 @@ Set the icon path for a player's blip. Can be either a URL or a image file on th
 
 **Note:** "Dead" and "in a vehicle" icons overrides this.
 
+#### Example
+
+```lua
+for _, ply in ipairs( player.GetAll() ) do
+    if ply == LocalPlayer() then
+        -- make the local player use a tank icon
+        ply:SetBlipIcon( "gminimap/blips/tank.png" )
+    else
+        -- make other players use a cat icon from the web
+        ply:SetBlipIcon( "https://cdn3.emoji.gg/emojis/2319-astonished-cat.png" )
+        ply:SetBlipScale( 2 )
+    end
+end
+```
+
 ## ![client](https://github.com/StyledStrike/gmod-gminimap/assets/14253048/53e9f007-2e54-4a98-b6ea-b6e1a78b4a31) Player:SetBlipScale
 
 ```lua
