@@ -1,5 +1,13 @@
 GMinimap automatically handles blips for players. You can fine tune the blips (or if they should be visible at all) with the following functions.
 
+## ![client](https://github.com/StyledStrike/gmod-gminimap/assets/14253048/53e9f007-2e54-4a98-b6ea-b6e1a78b4a31) GMinimap:SetOnlySameTeamBlips
+
+```lua
+GMinimap:SetOnlySameTeamBlips(sameTeamOnly: boolean)
+```
+
+Use this to set if the local player can only see players from the same team on the minimap.
+
 ## ![client](https://github.com/StyledStrike/gmod-gminimap/assets/14253048/53e9f007-2e54-4a98-b6ea-b6e1a78b4a31) GMinimap:SetCanSeePlayerBlips
 
 ```lua
