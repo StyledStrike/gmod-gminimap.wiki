@@ -14,7 +14,7 @@ Use this to set if the local player can only see players from the same team on t
 GMinimap:SetCanSeePlayerBlips(canSee: boolean)
 ```
 
-Use this to set if the local player can see **all** players on the minimap.
+Use this to set if the local player can see **all** players on the minimap. Overrides `GMinimap:SetOnlySameTeamBlips`.
 
 #### Example
 
