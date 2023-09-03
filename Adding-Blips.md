@@ -19,7 +19,7 @@ of the blip. You can modify the returned `blip` with these same parameters at an
 | position      | Vector    | World position (doesnt apply if `parent` was set)     |
 | angle         | Angle     | World rotation (doesnt apply if `parent` was set)     |
 | scale         | number    | Blip icon scale                                       |
-| alpha         | number    | Blip icon opacity                                     |
+| alpha         | number    | Blip icon opacity (between `0` and `255`              |
 | color         | Color     | Blip icon color                                       |                     
 | indicateAlt   | boolean   | Show a altitude indicator when not in the same level  |
 | indicateAng   | boolean   | Show a heading arrow                                  |
