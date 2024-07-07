@@ -8,25 +8,29 @@ GMinimap:SetOnlySameTeamBlips(sameTeamOnly: boolean)
 
 Use this to set if the local player can only see players from the same team on the minimap.
 
-## ![client](https://github.com/StyledStrike/gmod-gminimap/assets/14253048/53e9f007-2e54-4a98-b6ea-b6e1a78b4a31) GMinimap:SetCanSeePlayerBlips
+## ![client](https://github.com/StyledStrike/gmod-gminimap/assets/14253048/53e9f007-2e54-4a98-b6ea-b6e1a78b4a31) Hook: CanSeePlayerBlip
 
-```lua
-GMinimap:SetCanSeePlayerBlips(canSee: boolean)
-```
+This hook allows you to choose if the local player can see other player's blips, and the max. distance those blips are visible.
 
-Use this to set if the local player can see **all** players on the minimap. Overrides `GMinimap:SetOnlySameTeamBlips`.
+- This replaces the (now removed) `GMinimap:SetCanSeePlayerBlips` function
+- GMinimap will call this hook pretty frequently (Every 0.1 seconds, for all players)
+- It passes a single `ply` parameter
+- You should return a `boolean` first (Can the local player see `ply`'s blip?)
+- You can also return a second `number` value to set the max. blip distance, otherwise the console variable `gminimap_player_blips_max_distance` will be used.
 
 #### Example
 
-On a server with [ULX Buildmode](https://steamcommunity.com/sharedfiles/filedetails/?id=1308900979), don't let PvP players see other players.
+On a server with [ULX Buildmode](https://steamcommunity.com/sharedfiles/filedetails/?id=1308900979), let PvP players only see others that are nearby and on direct line of sight.
 
 ```lua
-timer.Create( "Example.HidePlayerBlips", 1, 0, function()
-    -- periodically check in ULX Buildmode's NWBool value
+hook.Add( "CanSeePlayerBlip", "RestrictPlayerBlipsExample", function( ply )
     local isInBuild = LocalPlayer():GetNWBool( "_Kyle_Buildmode" )
+    if isInBuild then return end
 
-    -- only let the local player see others while in build mode
-    GMinimap:SetCanSeePlayerBlips( isInBuild )
+    local canSee = LocalPlayer():IsLineOfSightClear( ply:EyePos() )
+    local maxDistance = 2000
+
+    return canSee, maxDistance
 end )
 ```
 
@@ -73,4 +77,4 @@ Player:SetBlipColor(color?: Color)
 
 Set the icon color for a player's blip. Use `nil` to restore to default.
 
-**Note:** "Dead" and "in a vehicle" icons overrides this.
+**Note:** "Dead" and "in a vehicle" icons overrides this.GMinimap automatically handles blips for players. You can fine tune the blips (or if they should be visible at all) with the following functions.
